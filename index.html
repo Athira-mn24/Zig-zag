@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Q1: Zigzag Conversion Algorithm</title>
+    <style>
+        /* Terminal UI Styling */
+        :root {
+            --zigzag-green: #00e676;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #ffffff;
+            --border-color: #333333;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: var(--zigzag-green);
+            margin-top: 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b0bec5;
+            font-size: 14px;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #262626;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 16px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        input:focus {
+            border-color: var(--zigzag-green);
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--zigzag-green);
+            color: #000000;
+            border: none;
+            padding: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #00b359;
+        }
+
+        .output-label {
+            margin-top: 25px;
+            font-weight: bold;
+            color: var(--zigzag-green);
+        }
+
+        .output-box {
+            background: #000000;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #222222;
+            font-family: monospace;
+            margin-top: 8px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            min-height: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>DSA Q1: Zigzag Converter</h2>
+        
+        <div class="form-group">
+            <label for="zigzagStringInput">Input Text String:</label>
+            <input type="text" id="zigzagStringInput" value="PAYPALISHIRING">
+        </div>
+
+        <div class="form-group">
+            <label for="zigzagRowsInput">Number of Rows:</label>
+            <input type="number" id="zigzagRowsInput" value="3" min="1">
+        </div>
+
+        <button onclick="runZigzagTransformation()">Execute Zigzag Transformation</button>
+
+        <div class="output-label">Execution Console Output:</div>
+        <div class="output-box" id="zigzagOutput">Click button to compute algorithm.</div>
+    </div>
+
+    <script>
+        // Core Algorithm: Reorganizes string into matrix line-by-line zigzag paths
+        function convert(s, numRows) {
+            // Guard safety check: if row targeting is 1 or string size is too small, return unmodified
+            if (numRows === 1 || s.length <= numRows) {
+                return s;
+            }
+
+            // Set up a collection array bucket for each row
+            var rows = [];
+            for (var i = 0; i < Math.min(numRows, s.length); i++) {
+                rows[i] = "";
+            }
+
+            var currentRow = 0;
+            var goingDown = false;
+
+            // Step sequentially through the text characters
+            for (var j = 0; j < s.length; j++) {
+                rows[currentRow] += s.charAt(j);
+
+                // Invert trajectory direction flags when reaching outer boundary limits
+                if (currentRow === 0 || currentRow === numRows - 1) {
+                    goingDown = !goingDown;
+                }
+
+                // Increment or decrement row index position dependent on active path direction
+                currentRow += goingDown ? 1 : -1;
+            }
+
+            // Concatenate structural matrix lines down to a single output result
+            var result = "";
+            for (var k = 0; k < rows.length; k++) {
+                result += rows[k];
+            }
+
+            return result;
+        }
+
+        // Action adapter linking page elements cleanly to matrix algorithm calculations
+        function runZigzagTransformation() {
+            var textInput = document.getElementById("zigzagStringInput").value.trim();
+            var rowInput = parseInt(document.getElementById("zigzagRowsInput").value, 10);
+            var displayOutput = document.getElementById("zigzagOutput");
+
+            if (textInput === "") {
+                displayOutput.textContent = "Error: Input text target string cannot be left blank.";
+                return;
+            }
+            if (isNaN(rowInput) || rowInput < 1) {
+                displayOutput.textContent = "Error: Total row configuration must be greater than 0.";
+                return;
+            }
+
+            // Map data through conversion framework
+            var outputResult = convert(textInput, rowInput);
+
+            // Print calculated string output onto page interface block
+            displayOutput.textContent = "Original Word: " + textInput + "\n" +
+                                         "Row Count:     " + rowInput + "\n" +
+                                         "Final Output:  " + outputResult;
+        }
+    </script>
+</body>
+</html>
